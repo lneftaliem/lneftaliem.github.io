@@ -41,6 +41,19 @@ Forests provide a critically-important nature-based tool to combat the climate c
 
 ## Essays & Public Writing
 
+[Stanford to Antalya, Türkiye: Reflections from Scholars at COP31](https://knight-hennessy.stanford.edu/news/stanford-antalya-turkiye-reflections-scholars-cop31)
+======
+**December 12, 2026**
+<div style="text-align: center;">
+  <img src="/images/cop31_knight_hennessy.png" alt="Leona standing in front of the #COP31 sign at the UN Climate Change Conference in Antalya, Türkiye" style="width: 400px;">
+</div>
+<br>
+Drawing on our experiences as accredited observers at COP31 in Antalya, Türkiye, fellow Knight-Hennessy Scholar Katherine Tang and I reflect on the challenges of multilateral climate negotiations, the limitations of consensus-based decision-making, and the human consequences of delayed climate action. I explore how conversations on climate mobility and displacement connect to my doctoral research on environmental change and people's relationships with place.
+<br>
+<br>
+**Recommended citation:** Tang, K., & Neftaliem, L. (2026, December 12). Stanford to Antalya, Türkiye: Reflections from scholars at COP31. Knight-Hennessy Scholar Insights. https://knight-hennessy.stanford.edu/news/stanford-antalya-turkiye-reflections-scholars-cop31.
+<br>
+
 [Breathing Life into Ghost Towns: Harnessing the Promise of €1 Homes](https://knight-hennessy.stanford.edu/news/breathing-life-ghost-towns-harnessing-promise-eu1-homes)
 ======
 **October 23, 2024**
