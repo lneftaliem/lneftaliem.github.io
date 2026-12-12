@@ -81,6 +81,10 @@ redirect_from:
   </div>
 
   <div class="writing-list">
+    <a class="writing-item" href="https://knight-hennessy.stanford.edu/news/stanford-antalya-turkiye-reflections-scholars-cop31">
+      <h3>Stanford to Antalya, Türkiye: Reflections from Scholars at COP31</h3>
+      <p class="writing-item__meta">Knight-Hennessy Scholar Insights · December 2026</p>
+    </a>
     <a class="writing-item" href="https://knight-hennessy.stanford.edu/news/breathing-life-ghost-towns-harnessing-promise-eu1-homes">
       <h3>Breathing Life into Ghost Towns: Harnessing the Promise of €1 Homes</h3>
       <p class="writing-item__meta">Knight-Hennessy Scholar Insights · October 2024</p>
