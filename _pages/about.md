@@ -51,7 +51,9 @@ redirect_from:
 
       <p>My research examines environmental change across multiple scales, from mapping urban forests with satellite imagery, to measuring neighborhood air pollution, to studying how climate risk and people's relationships with place shape decisions about where to live.</p>
 
-      <p>Across this work, I'm especially interested in what makes environmental research useful beyond academia, from the questions we choose to ask and who helps shape them, to how findings are communicated and used.</p>
+      <p>Across this work, I'm especially interested in finding ways to extend the reach of environmental research beyond academia, from the questions we choose to ask and who helps shape them, to how findings inform decisions. I've also become increasingly interested in how philanthropy can bring people, ideas, and resources together to advance environmental solutions.</p>
+
+      <p>I'm always excited to connect with people who share these interests and are thinking about new ways to put research into practice. I'd love to hear from you!</p>
     </div>
 
     <figure class="home-about__photo">
