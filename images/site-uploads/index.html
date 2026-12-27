@@ -48,18 +48,12 @@
                         <div class="metric-label">PM₂.₅ (µg/m³)</div>
                     </div>
                     <div class="metric-box">
-                        <div class="metric-val" id="val-pm10">--</div>
-                        <div class="metric-label">PM₁₀ (µg/m³)</div>
-                    </div>
-                    <div class="metric-box">
                         <div class="metric-val" id="val-temp">--</div>
                         <div class="metric-label">Temp (°C)</div>
                     </div>
-                    <div class="metric-box">
-                        <div class="metric-val" id="val-ozone">--</div>
-                        <div class="metric-label">Ozone (ppb)</div>
-                    </div>
                 </div>
+
+                <div class="data-note" id="metrics-note"></div>
 
                 <div style="font-size:0.78rem; color:#94A3B8; line-height:1.4; border-top:1px solid rgba(255,255,255,0.06); padding-top:0.5rem;">
                     <strong>Social Vulnerability Key:</strong><br/>
@@ -83,13 +77,14 @@
                 </select>
                     <select id="param-select" class="param-select">
                         <option value="pm25_corrected_avg">Particulate Matter (Corrected PM₂.₅)</option>
-                        <option value="pm10_corrected_avg">Particulate Matter (Corrected PM₁₀)</option>
                         <option value="pm1_corrected_avg">Particulate Matter (Corrected PM₁)</option>
                         <option value="bme_temp_c_avg">Temperature (°C)</option>
                     </select>
                 </div>
             </div>
             
+            <div class="data-note" id="param-note" aria-live="polite"></div>
+
             <div class="chart-canvas-container">
                 <canvas id="timeSeriesCanvas"></canvas>
             </div>

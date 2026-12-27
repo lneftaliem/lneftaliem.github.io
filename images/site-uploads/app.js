@@ -13,9 +13,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         const response = await fetch('bmore_aqi_embed.json');
         aqiData = await response.json();
 
-        initMap();
-        initTimeSeriesChart();
+        // The menu is filled first so the chart has a valid selection to draw.
         populateSiteSelect();
+        initMap();
+        document.getElementById('site-select').value = 'network';
+        initTimeSeriesChart();
     } catch (err) {
         console.error("Failed to load AQI embed data:", err);
     }
@@ -105,9 +107,9 @@ function selectSite(site) {
     document.getElementById('sensor-type').innerHTML = `${site.land_use_type || 'Urban Monitoring Station'} • <span style="color:${vulnColor}; font-weight:600;">${vulnCat} Social Vuln.</span>`;
     
     document.getElementById('val-pm25').innerText = site.pm25_mean ? site.pm25_mean.toFixed(1) : '--';
-    document.getElementById('val-pm10').innerText = site.pm10_mean ? site.pm10_mean.toFixed(1) : '--';
     document.getElementById('val-temp').innerText = site.temp_mean ? site.temp_mean.toFixed(1) + '°C' : '--';
-    document.getElementById('val-ozone').innerText = site.ozone_mean ? (site.ozone_mean * 1000).toFixed(1) : '--';
+    // reading_count is the number of days with PM2.5 data in the station's full record.
+    document.getElementById('metrics-note').innerText = `Station averages cover the full monitoring record (${site.reading_count} days with PM₂.₅ data), not June 2025 alone.`;
 
     const select = document.getElementById('site-select');
     if (select) select.value = site.site;
@@ -161,8 +163,38 @@ function initTimeSeriesChart() {
     updateChart();
 }
 
+// Daily values for individual stations exist for PM2.5 only, so the other
+// variables are offered only for the network-wide mean.
+const STATION_PARAM = 'pm25_corrected_avg';
+
+function syncParamOptions() {
+    const siteVal = document.getElementById('site-select').value;
+    const paramSelect = document.getElementById('param-select');
+    const note = document.getElementById('param-note');
+    const isStation = siteVal !== 'network';
+
+    if (isStation) paramSelect.value = STATION_PARAM;
+    Array.from(paramSelect.options).forEach(opt => {
+        opt.disabled = isStation && opt.value !== STATION_PARAM;
+    });
+
+    if (isStation) {
+        const days = aqiData.daily_site_pm25.filter(d => d[siteVal] != null).length;
+        note.innerText = `Daily station data are available for PM₂.₅ only (${days} of ${aqiData.daily_site_pm25.length} days shown). Choose Network-wide Mean for PM₁ and temperature.`;
+    } else {
+        note.innerText = 'Daily mean across all reporting stations.';
+    }
+}
+
+// Marks a day that has no neighbors to connect to, which a line alone would not show.
+function isolatedPointRadius(ctx) {
+    const v = ctx.dataset.data, i = ctx.dataIndex;
+    return v[i] != null && v[i - 1] == null && v[i + 1] == null ? 3 : 0;
+}
+
 function updateChart() {
     if (!aqiData || !timeSeriesChart) return;
+    syncParamOptions();
 
     const param = document.getElementById('param-select').value;
     const siteVal = document.getElementById('site-select').value;
@@ -179,7 +211,6 @@ function updateChart() {
     }
 
     if (param === 'pm25_corrected_avg') { labelText = 'Corrected PM₂.₅ (µg/m³)'; lineColor = '#6366F1'; }
-    else if (param === 'pm10_corrected_avg') { labelText = 'Corrected PM₁₀ (µg/m³)'; lineColor = '#06B6D4'; }
     else if (param === 'pm1_corrected_avg') { labelText = 'Corrected PM₁ (µg/m³)'; lineColor = '#10B981'; }
     else if (param === 'bme_temp_c_avg') { labelText = 'Temperature (°C)'; lineColor = '#F59E0B'; }
 
@@ -192,7 +223,8 @@ function updateChart() {
         fill: true,
         tension: 0.3,
         borderWidth: 2,
-        pointRadius: 0
+        pointRadius: isolatedPointRadius,
+        pointBackgroundColor: lineColor
     }];
 
     timeSeriesChart.options.scales.y.title.text = labelText;
