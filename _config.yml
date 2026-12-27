@@ -283,6 +283,11 @@ defaults:
       comments: true
       share: true
       related: true
+  # Unlisted page: keep out of sitemap.xml
+  - scope:
+      path: "dashboards"
+    values:
+      sitemap: false
 
 
 # Sass/SCSS
