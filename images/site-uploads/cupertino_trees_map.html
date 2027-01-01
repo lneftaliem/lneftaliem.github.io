@@ -167,6 +167,8 @@
             margin-bottom: 8px;
         }
 
+        .legend-title .unit { text-transform: none; }
+
         .legend-ramp {
             height: 8px;
             border-radius: 4px;
@@ -271,11 +273,11 @@
 
         <!-- Bottom Right Legend -->
         <div class="legend-card">
-            <div class="legend-title" id="legend-title">Canopy Size (px)</div>
+            <div class="legend-title" id="legend-title">Crown Area (<span class="unit">m²</span>)</div>
             <div class="legend-ramp" id="legend-ramp" style="background: linear-gradient(to right, #10b981, #34d399, #fbbf24, #f97316, #ef4444);"></div>
             <div class="legend-labels">
-                <span id="legend-min">1 px</span>
-                <span id="legend-max">150+ px</span>
+                <span id="legend-min">0.3 m²</span>
+                <span id="legend-max">43.5+ m²</span>
             </div>
         </div>
 
@@ -294,6 +296,18 @@
 
         const DATA_URL = './cupertino_trees_data.json';
 
+        // crown_area in the source data is a pixel count. It is converted to m² for
+        // display only, using the ground area of one image pixel at each tree's latitude
+        // (same formula as lneftaliem/tree-crown-mapping; about 0.29 m² in Cupertino).
+        const DEG_PER_PX = 5.4267546470e-06;
+        const M_PER_DEG = 111320;
+
+        function crownAreaM2(d) {
+            const latRad = d.coordinates[1] * Math.PI / 180;
+            return d.crown_area * (DEG_PER_PX * M_PER_DEG) ** 2 * Math.cos(latRad);
+        }
+
+        // Breaks are in source pixels: 10, 30, 70, 150 px = about 2.9, 8.7, 20.3, 43.5 m²
         function getTreeColor(crown) {
             if (crown < 10) return [16, 185, 129, 200];
             if (crown < 30) return [52, 211, 153, 220];
@@ -372,10 +386,10 @@
             const maxLbl = document.getElementById('legend-max');
 
             if (mode === 'trees') {
-                title.innerText = 'Canopy Size (px)';
+                title.innerHTML = 'Crown Area (<span class="unit">m²</span>)';
                 ramp.style.background = 'linear-gradient(to right, #10b981, #34d399, #fbbf24, #f97316, #ef4444)';
-                minLbl.innerText = '1 px';
-                maxLbl.innerText = '150+ px';
+                minLbl.innerText = '0.3 m²';
+                maxLbl.innerText = '43.5+ m²';
             } else if (mode === 'heatmap') {
                 title.innerText = 'Tree Density';
                 ramp.style.background = 'linear-gradient(to right, rgba(0,0,255,0.4), cyan, lime, yellow, red)';
@@ -441,7 +455,7 @@
                 
                 tooltip.innerHTML = `
                     <h4><i class="fa-solid fa-tree"></i> Tree Info</h4>
-                    <div class="tooltip-row"><span>Crown Area:</span> <strong>${d.crown_area} px</strong></div>
+                    <div class="tooltip-row"><span>Crown Area:</span> <strong>${crownAreaM2(d).toFixed(1)} m²</strong></div>
                     <div class="tooltip-row"><span>Block Group Income:</span> <strong>${incomeText}</strong></div>
                 `;
                 tooltip.style.left = `${info.x + 12}px`;
