@@ -182,6 +182,18 @@
             color: var(--text-muted);
         }
 
+        /* Narrow screens: place the layer buttons below the title */
+        @media (max-width: 620px) {
+            .layer-floating-card { top: 76px; right: auto; left: 20px; }
+        }
+
+        /* Small, short embeds: tighten spacing so the buttons clear the legend */
+        @media (max-width: 620px) and (max-height: 245px) {
+            .brand-badge { top: 3px; }
+            .layer-floating-card { top: 55px; }
+            .legend-card { padding: 6px 16px; }
+        }
+
         /* Minimal Tooltip */
         #custom-tooltip {
             position: absolute;
