@@ -34,6 +34,7 @@
     .dash__frame noscript a { display: block; padding: 2rem; color: #fff; }
     .dash-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem; margin: .7rem 0 0; font-size: .85rem; color: #7a8288; }
     /* Touch screens only: keeps a map from capturing the swipe that scrolls the page. */
+    .dash__note { max-width: 820px; margin: .7rem 0 0; font-size: .85rem; line-height: 1.6; color: #7a8288; }
     .dash__guard { display: none; }
     @media (pointer: coarse) {
       .dash__guard { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: center;
@@ -72,6 +73,7 @@
       <noscript><a href="/images/site-uploads/cupertino_trees_map.html">Open this dashboard</a></noscript>
     </div>
     <p class="dash-tools"><span>MapLibre GL &middot; deck.gl</span><a href="/images/site-uploads/cupertino_trees_map.html" target="_blank" rel="noopener">Open full screen &#8599;</a></p>
+    <p class="dash__note">This visualization uses an earlier version of the Cupertino tree crown dataset, containing 52,720 mapped crowns. Crown areas are estimated from pixel counts and expressed in square meters (m²). Each image pixel covers approximately 0.29 m² in Cupertino, and estimates based on only a few pixels should be interpreted with caution.</p>
   </section>
 
   <section class="dash" id="open-tree-data">
